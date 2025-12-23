@@ -1,4 +1,4 @@
-namespace Comdata.DeliveryManagement;
+namespace MyALProject;
 
 // Enum za status dostave - definira moguće statuse kroz koje prolazi dostava
 enum 50100 "Delivery Status"

@@ -81,6 +81,7 @@ table 50100 "Delivery Zone"
         {
             Caption = 'Active';
             ToolTip = 'Specifies whether the delivery zone is active.';
+            InitValue = true;
         }
     }
 
