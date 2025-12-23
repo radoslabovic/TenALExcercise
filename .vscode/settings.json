@@ -15,7 +15,7 @@
   "files.insertFinalNewline": true,
   "[al]": {
     "editor.wordWrap": "bounded",
-    "editor.wordWrapColumn": 120,
+    "editor.wordWrapColumn": 130,
     "editor.tabSize": 4,
     "editor.insertSpaces": true
   }

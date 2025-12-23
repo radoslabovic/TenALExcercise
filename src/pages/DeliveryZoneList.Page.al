@@ -30,33 +30,28 @@ page 50100 "Delivery Zone List"
                 field(Code; Rec.Code)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the unique code for the delivery zone.';
                 }
                 field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the description of the delivery zone.';
                 }
                 field("Base Delivery Cost"; Rec."Base Delivery Cost")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the base delivery cost for the delivery zone.';
                 }
                 field("Cost Per Km"; Rec."Cost Per Km")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the cost per kilometer for the delivery zone.';
                 }
                 field("Max Distance Km"; Rec."Max Distance Km")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the maximum distance in kilometers for the delivery zone.';
                 }
             }
         }
         area(FactBoxes)
         {
-            // Ovdje možete dodati FactBox-ove za dodatne informacije
+            /* Ovdje možete dodati FactBox-ove za dodatne informacije. To je onaj ogroman pravougaoni prozor gde se mogu staviti dodatni podaci. */
         }
     }
 
@@ -88,7 +83,7 @@ page 50100 "Delivery Zone List"
                     {
                         Caption = 'Process';
 
-                        actionref(ActivateAll_Promoted; ActivateAll) { }
+                        actionref(ActivateAll_Promoted; ActivateAll) { }-Pravi kopiju/referencu na ActivateAll akciju i stavlja je na vrh stranice kao istaknuto dugme
                     }
                 } */
     }

@@ -30,15 +30,50 @@ page 50101 "Delivery Zone Card"
             {
                 Caption = 'General';
 
+                field(Code; Rec.Code)
+                {
+                    ApplicationArea = All;
+                }
+                field(Description; Rec.Description)
+                {
+                    ApplicationArea = All;
+                }
+                field(Active; Rec.Active)
+                {
+                    ApplicationArea = All;
+                }
             }
             group(Pricing)
             {
                 Caption = 'Pricing';
 
+                field("Base Delivery Cost"; Rec."Base Delivery Cost")
+                {
+                    ApplicationArea = All;
+                }
+                field("Cost Per Km"; Rec."Cost Per Km")
+                {
+                    ApplicationArea = All;
+                }
+                field("Max Distance Km"; Rec."Max Distance Km")
+                {
+                    ApplicationArea = All;
+                }
             }
             group(Audit)
             {
                 Caption = 'Audit';
+
+                field("Created DateTime"; Rec."Created DateTime")
+                {
+                    ApplicationArea = All;
+                    Editable = false;
+                }
+                field("Modified DateTime"; Rec."Modified DateTime")
+                {
+                    ApplicationArea = All;
+                    Editable = false;
+                }
             }
         }
     }
@@ -47,7 +82,29 @@ page 50101 "Delivery Zone Card"
     {
         area(Processing)
         {
+            action(ToggleActive)
+            {
+                Caption = 'Toggle Active';
+                ToolTip = 'Toggle the active status of this delivery zone.';
+                Image = Change;
+                trigger OnAction()
+                begin
+                    Rec.Active := not Rec.Active;
+                    Rec.Modify(true);
+                end;
+            }
 
+            action(CalculateTotalCost)
+            {
+                Caption = 'Calculate Total Cost';
+                ToolTip = 'Calculate the total cost for this delivery zone.';
+                Image = Calculate;
+                trigger OnAction()
+                begin
+                    // Logika za kalkulaciju
+                    Message('Total cost: ...');
+                end;
+            }
         }
     }
 }
