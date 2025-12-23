@@ -1,0 +1,34 @@
+ignorisi ovaj fajl:
+
+Kreiraj osnovu sistema - tabelu za Delivery Zone (zone isporuke) sa odgovarajućim stranicama.
+📋 Šta treba da napraviš:
+Tabela Delivery Zone (ID: 50100)
+Polja koja treba da ima:
+Polje	Tip	Napomena
+Code	Code[20]	Primarni ključ
+Description	Text[100]	
+Base Delivery Cost	Decimal	Min vrednost 0
+Cost Per Km	Decimal	Cena po kilometru
+Max Distance Km	Decimal	
+Active	Boolean	Default: true
+Created DateTime	DateTime	Samo čitanje, popuni automatski
+Modified DateTime	DateTime	Ažuriraj pri svakoj izmeni
+Stranice
+1.	Delivery Zone List (ID: 50100) - List stranica
+2.	Delivery Zone Card (ID: 50101) - Card stranica
+Enum
+•	Delivery Status (ID: 50100) sa vrednostima: Pending, In Transit, Delivered, Failed
+✅ Kriterijumi za uspeh:
+•	Tabela ima sve navedene polja sa validacijama
+•	OnInsert i OnModify triggeri popunjavaju DateTime polja
+•	OnDelete trigger proverava da li postoje povezani zapisi (za sada samo Message)
+•	List stranica ima Actions za "Activate All"
+•	Card stranica ima grupisana polja (General, Pricing, Audit)
+•	FieldGroups su definisani (DropDown, Brick)
+•	ToolTip postoji za svako polje
+💡 Koncepti za savladavanje:
+•	Kreiranje tabela i polja
+•	Triggeri (OnInsert, OnModify, OnDelete, OnValidate)
+•	Kreiranje stranica (List, Card)
+•	Actions i Promoted actions
+•	FieldGroups

@@ -1,0 +1,297 @@
+{
+  "name": "MyALProject ruleset",
+  "description": "Ruleset for AL code analysis",
+  "generalAction": "Warning",
+  "rules": [
+    {
+      "id": "AA0001",
+      "action": "Error",
+      "justification": "There must not be any errors."
+    },
+    {
+      "id": "AA0002",
+      "action": "Error",
+      "justification": "There must not be any warnings."
+    },
+    {
+      "id": "AA0005",
+      "action": "Warning",
+      "justification": "Only use BEGIN..END to enclose compound statements."
+    },
+    {
+      "id": "AA0008",
+      "action": "Warning",
+      "justification": "Function calls should have parentheses even if they do not have any parameters."
+    },
+    {
+      "id": "AA0013",
+      "action": "Warning",
+      "justification": "When BEGIN follows THEN, ELSE, DO, it should be on the same line."
+    },
+    {
+      "id": "AA0018",
+      "action": "Warning",
+      "justification": "The END, IF, REPEAT, FOR, WHILE, and CASE statements should always start a line."
+    },
+    {
+      "id": "AA0021",
+      "action": "Warning",
+      "justification": "Variable declarations should be ordered by type."
+    },
+    {
+      "id": "AA0022",
+      "action": "Warning",
+      "justification": "Substitute the IF THEN ELSE structure with a CASE."
+    },
+    {
+      "id": "AA0040",
+      "action": "Warning",
+      "justification": "Avoid using nested WITH statements."
+    },
+    {
+      "id": "AA0074",
+      "action": "Warning",
+      "justification": "TextConst and Label variable names should have an approved suffix."
+    },
+    {
+      "id": "AA0100",
+      "action": "Warning",
+      "justification": "Do not have identifiers with quotes in the name."
+    },
+    {
+      "id": "AA0136",
+      "action": "Warning",
+      "justification": "Do not write code that will never be hit."
+    },
+    {
+      "id": "AA0137",
+      "action": "Warning",
+      "justification": "Do not declare variables that are unused."
+    },
+    {
+      "id": "AA0139",
+      "action": "Warning",
+      "justification": "Do not assign a text to a target with smaller size."
+    },
+    {
+      "id": "AA0150",
+      "action": "Warning",
+      "justification": "Do not declare parameters by reference if their values are never changed."
+    },
+    {
+      "id": "AA0161",
+      "action": "Warning",
+      "justification": "Only use AssertError in Test Codeunits."
+    },
+    {
+      "id": "AA0175",
+      "action": "Warning",
+      "justification": "Only find record if you need to use it."
+    },
+    {
+      "id": "AA0181",
+      "action": "Warning",
+      "justification": "The FindSet() or Find() methods must be used only in connection with the Next() method."
+    },
+    {
+      "id": "AA0194",
+      "action": "Warning",
+      "justification": "Only write actions that have an effect."
+    },
+    {
+      "id": "AA0198",
+      "action": "Warning",
+      "justification": "Do not use identical names for parameters and local variables."
+    },
+    {
+      "id": "AA0199",
+      "action": "Warning",
+      "justification": "Use only a correct order of method modifier keywords."
+    },
+    {
+      "id": "AA0200",
+      "action": "Warning",
+      "justification": "When ApplicationArea is set to 'All', no other values should be specified."
+    },
+    {
+      "id": "AA0201",
+      "action": "Warning",
+      "justification": "When ApplicationArea is set to 'Basic', you must also specify 'Suite'."
+    },
+    {
+      "id": "AA0202",
+      "action": "Warning",
+      "justification": "To avoid confusion, do not give local variables the same name as fields."
+    },
+    {
+      "id": "AA0203",
+      "action": "Warning",
+      "justification": "To avoid confusion, do not give methods the same name as fields or variables."
+    },
+    {
+      "id": "AA0204",
+      "action": "Warning",
+      "justification": "To avoid confusion, do not give global and local variables the same name."
+    },
+    {
+      "id": "AA0205",
+      "action": "Warning",
+      "justification": "Variables must be initialized before usage."
+    },
+    {
+      "id": "AA0206",
+      "action": "Warning",
+      "justification": "The value assigned to a variable must be used."
+    },
+    {
+      "id": "AA0207",
+      "action": "Warning",
+      "justification": "The EventSubscriber method must be local."
+    },
+    {
+      "id": "AA0210",
+      "action": "Warning",
+      "justification": "Avoid non-indexed fields in filter expressions."
+    },
+    {
+      "id": "AA0211",
+      "action": "Warning",
+      "justification": "Avoid non-indexed fields in SetCurrentKey and SetLoadFields."
+    },
+    {
+      "id": "AA0215",
+      "action": "Warning",
+      "justification": "Follow the pattern for SETRANGE."
+    },
+    {
+      "id": "AA0217",
+      "action": "Warning",
+      "justification": "Use a text constant for UI-related texts."
+    },
+    {
+      "id": "AA0218",
+      "action": "Warning",
+      "justification": "You must write a tooltip in the Tooltip property for all controls."
+    },
+    {
+      "id": "AA0219",
+      "action": "Warning",
+      "justification": "The Tooltip property of fields must start with 'Specifies'."
+    },
+    {
+      "id": "AA0220",
+      "action": "Warning",
+      "justification": "Use property InherentPermissions instead of procedure based suppress."
+    },
+    {
+      "id": "AA0221",
+      "action": "Warning",
+      "justification": "You must specify a OptionCaption property for all Option fields."
+    },
+    {
+      "id": "AA0222",
+      "action": "Warning",
+      "justification": "SIFT index should not be used on primary key."
+    },
+    {
+      "id": "AA0223",
+      "action": "Warning",
+      "justification": "The value of 'ToolTip' property for Promoted Action or PromotedActionCategories must match the Action caption."
+    },
+    {
+      "id": "AA0224",
+      "action": "Warning",
+      "justification": "The count of SETLOADFIELDS must be less than or equal to 8."
+    },
+    {
+      "id": "AA0225",
+      "action": "Warning",
+      "justification": "You should initialize or set all fields when inserting a new record."
+    },
+    {
+      "id": "AA0226",
+      "action": "Warning",
+      "justification": "The value of the ToolTip should not exceed the limit."
+    },
+    {
+      "id": "AA0227",
+      "action": "Warning",
+      "justification": "Write the Optional parameter of procedure for backward compatibility."
+    },
+    {
+      "id": "AA0228",
+      "action": "None",
+      "justification": "Redundant empty triggers can be skipped if not needed."
+    },
+    {
+      "id": "AA0231",
+      "action": "Warning",
+      "justification": "StrSubstNo or string concatenation must not be used as a parameter in Error method."
+    },
+    {
+      "id": "AA0232",
+      "action": "Warning",
+      "justification": "The FlowField property must be defined for all FlowFields."
+    },
+    {
+      "id": "AA0233",
+      "action": "Warning",
+      "justification": "Use Get(), GetBySystemId(), or TestField() methods to ensure presence of record."
+    },
+    {
+      "id": "AA0234",
+      "action": "Warning",
+      "justification": "You must write a caption in the Caption property for all fields."
+    },
+    {
+      "id": "AA0237",
+      "action": "Warning",
+      "justification": "The name of non-temporary variables must not be prefixed with Temp."
+    },
+    {
+      "id": "AA0240",
+      "action": "Warning",
+      "justification": "Email and PhoneNo must not be stored unless they are needed."
+    },
+    {
+      "id": "AA0241",
+      "action": "Warning",
+      "justification": "Use all lowercase letters for reserved language keywords."
+    },
+    {
+      "id": "AA0242",
+      "action": "Warning",
+      "justification": "Partial keyword on type declaration."
+    },
+    {
+      "id": "AA0243",
+      "action": "Warning",
+      "justification": "Running report or write transaction is not allowed on web service."
+    },
+    {
+      "id": "AA0244",
+      "action": "Warning",
+      "justification": "Do not use identical names for field and variable."
+    },
+    {
+      "id": "AA0245",
+      "action": "Warning",
+      "justification": "To avoid confusion, do not give methods the same name as procedure parameters."
+    },
+    {
+      "id": "AA0246",
+      "action": "Warning",
+      "justification": "Suppressing all diagnostics using pragma is not allowed."
+    },
+    {
+      "id": "AA0247",
+      "action": "Warning",
+      "justification": "Suppress using pragma only if diagnostic is not avoidable."
+    },
+    {
+      "id": "AA0448",
+      "action": "Warning",
+      "justification": "You must add DataClassification to fields."
+    }
+  ]
+}

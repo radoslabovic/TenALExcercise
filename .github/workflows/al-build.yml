@@ -1,0 +1,93 @@
+# GitHub Actions Workflow for AL/Business Central
+# Trigger on main branch and pull requests
+
+name: AL Build and Deploy
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+  pull_request:
+    branches:
+      - main
+      - develop
+  workflow_dispatch:
+
+env:
+  APP_NAME: 'MyALProject'
+  APP_VERSION: '1.0.0.0'
+  PUBLISHER_NAME: 'Your Publisher Name'
+
+jobs:
+  build:
+    name: Build AL App
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install BcContainerHelper
+        shell: powershell
+        run: |
+          Install-Module BcContainerHelper -Force -AllowClobber
+          Import-Module BcContainerHelper
+
+      - name: Download Symbols
+        shell: powershell
+        run: |
+          # Configure your symbols download here
+          # Example: Download-Symbols -appProjectFolder ${{ github.workspace }}
+
+      - name: Compile AL App
+        shell: powershell
+        run: |
+          # Compile using alc.exe
+          # $alcPath = "C:\Program Files\Microsoft Dynamics 365 Business Central\*\AL Development Environment\alc.exe"
+          # & $alcPath /project:${{ github.workspace }} /packagecachepath:${{ github.workspace }}\.alpackages /out:${{ github.workspace }}\output\${{ env.APP_NAME }}.app
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALApp
+          path: output/*.app
+          if-no-files-found: warn
+
+  test:
+    name: Run AL Tests
+    runs-on: windows-latest
+    needs: build
+
+    steps:
+      - name: Download Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ALApp
+          path: ./artifacts
+
+      - name: Run Tests
+        shell: powershell
+        run: |
+          # Run tests in container
+          # Run-TestsInBcContainer -containerName "bcserver" -testSuite "DEFAULT"
+
+  deploy:
+    name: Deploy to Environment
+    runs-on: windows-latest
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    environment: production
+
+    steps:
+      - name: Download Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ALApp
+          path: ./artifacts
+
+      - name: Deploy to Business Central
+        shell: powershell
+        run: |
+          # Publish app to Business Central
+          # Publish-BcContainerApp -containerName "bcserver" -appFile "./artifacts/${{ env.APP_NAME }}.app"

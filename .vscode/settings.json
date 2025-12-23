@@ -1,0 +1,22 @@
+{
+  "al.codeAnalyzers": [
+    "${CodeCop}",
+    "${UICop}",
+    "${PerTenantExtensionCop}"
+  ],
+  "al.enableCodeAnalysis": true,
+  "al.enableCodeActions": true,
+  "al.incrementalBuild": true,
+  "al.packageCachePath": ".alpackages",
+  "al.ruleSetPath": "./ruleset.json",
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "ms-dynamics-smb.al",
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "[al]": {
+    "editor.wordWrap": "bounded",
+    "editor.wordWrapColumn": 120,
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true
+  }
+}

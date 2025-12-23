@@ -1,0 +1,103 @@
+# Azure DevOps Pipeline for AL/Business Central
+# Trigger on main branch and pull requests
+
+trigger:
+  - main
+  - develop
+
+pr:
+  - main
+  - develop
+
+pool:
+  vmImage: 'windows-latest'
+
+variables:
+  - name: appVersion
+    value: '1.0.0.0'
+  - name: appName
+    value: 'MyALProject'
+  - name: publisherName
+    value: 'Your Publisher Name'
+
+stages:
+  - stage: Build
+    displayName: 'Build AL App'
+    jobs:
+      - job: BuildJob
+        displayName: 'Build and Compile'
+        steps:
+          - task: PowerShell@2
+            displayName: 'Install BcContainerHelper'
+            inputs:
+              targetType: 'inline'
+              script: |
+                Install-Module BcContainerHelper -Force -AllowClobber
+                Import-Module BcContainerHelper
+
+          - task: PowerShell@2
+            displayName: 'Download Symbols'
+            inputs:
+              targetType: 'inline'
+              script: |
+                # Configure your symbols download here
+                # Example: Download-Symbols -appProjectFolder $(Build.SourcesDirectory)
+
+          - task: PowerShell@2
+            displayName: 'Compile AL App'
+            inputs:
+              targetType: 'inline'
+              script: |
+                # Compile using alc.exe
+                # $alcPath = "C:\Program Files\Microsoft Dynamics 365 Business Central\*\AL Development Environment\alc.exe"
+                # & $alcPath /project:$(Build.SourcesDirectory) /packagecachepath:$(Build.SourcesDirectory)\.alpackages /out:$(Build.ArtifactStagingDirectory)\$(appName).app
+
+          - task: PublishBuildArtifacts@1
+            displayName: 'Publish Artifact'
+            inputs:
+              PathtoPublish: '$(Build.ArtifactStagingDirectory)'
+              ArtifactName: 'ALApp'
+              publishLocation: 'Container'
+
+  - stage: Test
+    displayName: 'Run Tests'
+    dependsOn: Build
+    condition: succeeded()
+    jobs:
+      - job: TestJob
+        displayName: 'Run AL Tests'
+        steps:
+          - task: DownloadBuildArtifacts@1
+            inputs:
+              buildType: 'current'
+              downloadType: 'single'
+              artifactName: 'ALApp'
+              downloadPath: '$(System.ArtifactsDirectory)'
+
+          - task: PowerShell@2
+            displayName: 'Run Tests'
+            inputs:
+              targetType: 'inline'
+              script: |
+                # Run tests in container
+                # Run-TestsInBcContainer -containerName "bcserver" -testSuite "DEFAULT"
+
+  - stage: Deploy
+    displayName: 'Deploy to Environment'
+    dependsOn: Test
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    jobs:
+      - deployment: DeployJob
+        displayName: 'Deploy AL App'
+        environment: 'Production'
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - task: PowerShell@2
+                  displayName: 'Publish App'
+                  inputs:
+                    targetType: 'inline'
+                    script: |
+                      # Publish app to Business Central
+                      # Publish-BcContainerApp -containerName "bcserver" -appFile "$(Pipeline.Workspace)/ALApp/$(appName).app"

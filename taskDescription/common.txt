@@ -1,0 +1,42 @@
+ignorisi ovaj fajl:
+
+Kreiraj novi projekat u AL-u, ja bih rucno kreirao fajlove 1 po 1 tako da mi treba napraviti samo dobru osnovu od koje da krenem, na primer ove CodeCop i UICop,
+md fajlove i dr. Projekat se nece push na app store, aplikacije nije ON Premise.
+takodje mi napravi da projekat podrzava devop azure za devops i cikluse kao i takodje github za isto, pa da imam opciju da biram
+
+tabele trebaju da se prave sa namespace-ovima da se izbegne konflict ako imamo ista imena tabela npr
+
+znaci permisije mozemo imati po userima, po grupama i po application area- tj. po licenci?
+
+Da, točno! U Business Central-u postoje 3 razine kontrole pristupa:
+
+1. Application Area (Licenca)
+Što kontrolira	Tko postavlja
+Vidljivost stranica/polja	Microsoft (putem licence)
+Automatski skriva funkcionalnosti	Administrator (Experience settings)
+2. Permission Sets (Dozvole)
+Što kontrolira	Tko postavlja
+CRUD operacije (Read, Insert, Modify, Delete)	Administrator
+Pristup tablicama, izvještajima, codeunitama	Developer definira, Admin dodjeljuje
+3. User Groups / Security Groups
+Što kontrolira	Tko postavlja
+Grupiranje korisnika	Administrator
+Dodjela Permission Sets grupama	Administrator
+Hijerarhija provjere:
+Ukratko:
+
+ApplicationArea = Što licenca dopušta (Essential vs Premium)
+Permission Sets = Što korisnik smije raditi s podacima
+User Groups = Lakše upravljanje dozvolama za više korisnika
+
+Action Areas:
+Area	Gdje se prikazuje
+Processing	Actions tab u ribbon-u
+Navigation	Navigate tab
+Creation	New Document opcije
+Reporting	Report & Analysis tab
+Promoted	Glavna traka (odmah vidljivo)
+
+Layout = Kako stranica IZGLEDA (polja, grupe)
+Actions = Što korisnik može RADITI (dugmad, funkcije)
+ 

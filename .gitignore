@@ -1,0 +1,50 @@
+# AL Language
+*.app
+*.g.xlf
+.alpackages/
+.alcache/
+.altemplates/
+.snapshots/
+
+# Visual Studio Code
+.vscode/.alcache/
+
+# Symbols
+*.navx
+
+# Translation files (generated)
+Translations/*.g.xlf
+
+# Backup files
+*.bak
+*.tmp
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+build/
+bld/
+[Bb]in/
+[Oo]bj/
+
+# Logs
+*.log
+logs/
